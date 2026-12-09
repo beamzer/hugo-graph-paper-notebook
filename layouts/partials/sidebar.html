@@ -3,7 +3,8 @@
   {{ $cur := .RelPermalink }}
   <nav class="spine-nav">
     {{ range .Site.Menus.main }}
-      {{ $active := and (not .Params.external) (hasPrefix $cur (.URL | relLangURL)) }}
+      {{ $u := .URL | relLangURL }}
+      {{ $active := and (not .Params.external) (cond (eq $u site.Home.RelPermalink) (eq $cur $u) (hasPrefix $cur $u)) }}
       <a class="spine-link{{ if $active }} is-active{{ end }}" href="{{ .URL }}"{{ if .Params.external }} target="_blank" rel="noopener"{{ end }}>{{ .Name }}{{ if .Params.external }}{{ partial "icon.html" "external" }}{{ end }}</a>
     {{ end }}
   </nav>
