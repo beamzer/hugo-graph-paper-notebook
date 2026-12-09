@@ -1,5 +1,9 @@
 <aside class="rail">
+  {{- with .Site.Params.logo }}
+  <a class="brand brand--logo" href="{{ site.Home.RelPermalink }}"><img src="{{ . | relURL }}" alt="{{ site.Title }}"></a>
+  {{- else }}
   <a class="brand" href="{{ .Site.Home.RelPermalink }}">{{ .Site.Title }}</a>
+  {{- end }}
   {{ $cur := .RelPermalink }}
   <nav class="spine-nav">
     {{ range .Site.Menus.main }}

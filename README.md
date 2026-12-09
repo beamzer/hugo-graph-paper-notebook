@@ -93,6 +93,7 @@ theme = "hugo-graph-paper-notebook"
   ShowReadingTime = true
   DateFormat = "January 2, 2006"
   favicon = "favicon.ico"
+  logo = "images/logo.png"   # optional: shown instead of the site title in the nav
 
   # Shown on the home intro card
   [params.profileMode]

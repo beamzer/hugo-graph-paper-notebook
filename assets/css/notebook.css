@@ -123,6 +123,11 @@ body {
 }
 .brand:hover { background-size: 100% 100%; }
 
+/* logo instead of the text title (params.logo): a sticker on the page */
+.brand--logo { background-image: none; transform: rotate(-2deg); transition: transform 0.22s ease; }
+.brand--logo:hover { transform: rotate(0deg) scale(1.03); }
+.brand--logo img { display: block; width: 100%; max-width: 150px; height: auto; }
+
 /* ---------- margin spine nav ---------- */
 .rail {
   position: sticky;
@@ -189,6 +194,7 @@ body {
     margin-bottom: var(--rule);
   }
   .spine-nav { flex-direction: row; gap: 18px; padding-bottom: 10px; }
+  .brand--logo img { max-width: 110px; }
 }
 
 /* ---------- inline icons ---------- */
