@@ -1,0 +1,18 @@
+name = "Graph Paper Notebook"
+license = "MIT"
+licenselink = "https://github.com/beamzer/hugo-graph-paper-notebook/blob/main/LICENSE"
+description = "A spiral-bound notebook blog theme on 5mm graph paper, light-blue on white, with a dark variant."
+homepage = "https://github.com/beamzer/hugo-graph-paper-notebook"
+demosite = "https://beamzer.github.io/hugo-graph-paper-notebook/"
+tags = ["blog", "minimal", "notebook", "graph paper", "dark mode", "responsive"]
+features = ["blog", "dark mode", "responsive", "graph paper background", "spiral binding", "tags", "syntax highlighting", "no external fonts"]
+min_version = "0.146.0"
+
+[author]
+  name = "beamzer"
+  homepage = "https://github.com/beamzer"
+
+[original]
+  name = "Amuthavarsni Rajkumar"
+  homepage = "https://www.varsni.com"
+  repo = "https://github.com/its-ammu/hugo-notebook"

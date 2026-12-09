@@ -1,0 +1,135 @@
+# Graph Paper Notebook
+
+A Hugo blog theme that looks like a spiral-bound notebook with 5mm graph paper:
+light-blue squares on white, plus a dark variant (dim blue grid on a navy sheet).
+No external font or JS dependencies — just one stylesheet and a tiny inline
+script for the dark-mode toggle.
+
+Based on [Notebook](https://github.com/beamzer/hugo-graph-paper-notebook) by Amuthavarsni Rajkumar.
+
+![Graph Paper Notebook screenshot](images/screenshot.png)
+
+## Features
+
+- **5mm graph paper** (real `5mm` CSS units) on a notebook sheet lying on a desk
+- **Spiral binding** — punched holes and a metal coil every two squares
+- **Margin spine navigation** — a sticky vertical nav along a colored margin line
+- **Highlighter accents** — links and titles fill with a marker swipe on hover; nav
+and tags use a sweeping underline
+- **Dark mode** with a toggle, persisted in `localStorage` and applied before paint
+(no flash). Honors a configurable default theme.
+- **Post cards** with summaries, reading time, tags, and a turned-up page corner
+- **System font stack** (matches the OS UI) — no web fonts to download
+- Responsive; the spine nav collapses to a top bar on small screens
+
+## Requirements
+
+Hugo **extended** `0.146.0` or newer (the stylesheet is processed with Hugo Pipes:
+`resources.Get | minify | fingerprint`).
+
+## Installation
+
+### As a Hugo Module (recommended)
+
+```sh
+hugo mod init github.com/you/your-site
+```
+
+```toml
+# hugo.toml
+[module]
+  [[module.imports]]
+    path = "github.com/beamzer/hugo-graph-paper-notebook"
+```
+
+```sh
+hugo mod get -u
+```
+
+### As a Git submodule
+
+```sh
+git submodule add https://github.com/beamzer/hugo-graph-paper-notebook.git themes/hugo-graph-paper-notebook
+```
+
+Then set the theme in your site config:
+
+```toml
+theme = "hugo-graph-paper-notebook"
+```
+
+## Configuration
+
+A minimal `hugo.toml`:
+
+```toml
+baseURL = "https://example.com/"
+languageCode = "en"
+title = "My Notebook"
+theme = "hugo-graph-paper-notebook"
+
+[params]
+  description = "Notes on whatever I'm building."
+  author = "Your Name"
+  defaultTheme = "light"   # "light" or "dark"
+  ShowReadingTime = true
+  DateFormat = "January 2, 2006"
+  favicon = "favicon.ico"
+
+  # Shown on the home intro card
+  [params.profileMode]
+    subtitle = "Engineer & writer"
+
+  # Social buttons on the home intro card (icon-only: github, linkedin)
+  [[params.socialIcons]]
+    name = "github"
+    url = "https://github.com/your-handle"
+  [[params.socialIcons]]
+    name = "linkedin"
+    url = "https://www.linkedin.com/in/your-handle/"
+
+# Spine navigation. Mark external links with params.external = true.
+[[menu.main]]
+  identifier = "posts"
+  name = "Posts"
+  url = "/posts/"
+  weight = 15
+[[menu.main]]
+  identifier = "tags"
+  name = "Tags"
+  url = "/tags/"
+  weight = 20
+
+[markup.goldmark.renderer]
+  unsafe = true   # allow inline SVG/HTML illustrations in posts
+```
+
+### Customizing colors
+
+All colors are CSS variables at the top of `assets/css/notebook.css` (light theme in
+`:root`, dark theme in `:root[data-theme="dark"]`). The key knobs:
+
+- `--accent` / `--hl` / `--hl-strong` — highlighter color
+- `--margin` — the spine / margin line
+- `--paper`, `--ink`, `--card` — surfaces and text
+- `--grid` (graph-paper line color) and `--sq` (square size, default `5mm`)
+- `--desk` — the background around the notebook (also the color seen through the holes)
+- `--rule` (vertical rhythm)
+
+## Writing posts
+
+Posts live under `content/posts/`. Front matter:
+
+```toml
+---
+title = "My first post"
+date = 2026-01-01
+tags = ["hugo", "notebook"]
+---
+```
+
+Tags and reading time appear automatically on cards and the post header.
+
+## License
+
+[MIT](LICENSE) © Amuthavarsni Rajkumar (original Notebook theme), beamzer (Graph Paper Notebook)
