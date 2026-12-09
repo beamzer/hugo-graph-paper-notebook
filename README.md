@@ -20,6 +20,7 @@ Based on [Notebook](https://github.com/its-ammu/hugo-notebook) by Amuthavarsni R
 and tags use a sweeping underline
 - **Dark mode** with a toggle, persisted in `localStorage` and applied before paint
 (no flash). Honors a configurable default theme.
+- **Intro note** on the home page: a square yellow post-it with your name, bio and social links
 - **Post cards** with summaries, reading time, tags, and a turned-up page corner
 - **System font stack** (matches the OS UI) — no web fonts to download
 - **Pagination** on the home page and post/tag lists (Newer / Older)
@@ -38,6 +39,8 @@ Notebook keeps Notebook's layout and markup but changes the look and adds featur
   desk, with the holes and coil adapted to it.
 - **Pagination.** The home page and all list pages are paginated (Notebook lists
   every post on one page), configurable with `pagination.pagerSize`.
+- **A post-it intro.** The intro on the home page is a square, canary-yellow
+  sticky note instead of a wide white index card.
 - **A logo option.** Set `params.logo` to show your logo (PNG, SVG, ...) instead
   of the text site title, slightly tilted like a sticker on the page. Notebook
   only shows the site title as text.
