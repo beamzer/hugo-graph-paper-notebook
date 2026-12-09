@@ -12,6 +12,7 @@ theme = "hugo-graph-paper-notebook"
   defaultTheme = "light"
   ShowReadingTime = true
   DateFormat = "January 2, 2006"
+  logo = "images/logo.svg"   # optional: shown instead of the site title
 
   [params.profileMode]
     subtitle = "A Hugo theme that feels like a spiral notebook"

@@ -23,6 +23,7 @@ and tags use a sweeping underline
 - **Post cards** with summaries, reading time, tags, and a turned-up page corner
 - **System font stack** (matches the OS UI) — no web fonts to download
 - **Pagination** on the home page and post/tag lists (Newer / Older)
+- **Optional logo** in place of the text title, stuck on the page like a sticker
 - Responsive; the spine nav collapses to a top bar on small screens
 
 ## How this differs from Notebook
@@ -37,6 +38,9 @@ Notebook keeps Notebook's layout and markup but changes the look and adds featur
   desk, with the holes and coil adapted to it.
 - **Pagination.** The home page and all list pages are paginated (Notebook lists
   every post on one page), configurable with `pagination.pagerSize`.
+- **A logo option.** Set `params.logo` to show your logo (PNG, SVG, ...) instead
+  of the text site title, slightly tilted like a sticker on the page. Notebook
+  only shows the site title as text.
 - **A menu fix.** A menu entry for the home page is no longer marked active on
   every page.
 

@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="240" viewBox="0 0 300 240">
+  <!-- Made-up demo logo for the Graph Paper Notebook theme -->
+  <defs>
+    <pattern id="grid" width="16" height="16" patternUnits="userSpaceOnUse">
+      <path d="M16 0H0V16" fill="none" stroke="#ffffff" stroke-opacity="0.28" stroke-width="1.5"/>
+    </pattern>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="125%">
+      <feDropShadow dx="3" dy="5" stdDeviation="3" flood-color="#000" flood-opacity="0.22"/>
+    </filter>
+  </defs>
+
+  <!-- sticker: white die-cut edge -->
+  <g filter="url(#shadow)">
+    <rect x="10" y="10" width="280" height="220" rx="34" fill="#ffffff"/>
+  </g>
+
+  <!-- blue graph-paper card -->
+  <rect x="24" y="24" width="252" height="192" rx="24" fill="#2f6fb5"/>
+  <rect x="24" y="24" width="252" height="192" rx="24" fill="url(#grid)"/>
+
+  <!-- spiral rings along the top -->
+  <g fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round">
+    <path d="M70 12 v26"/><path d="M110 12 v26"/><path d="M150 12 v26"/><path d="M190 12 v26"/><path d="M230 12 v26"/>
+  </g>
+
+  <!-- pencil -->
+  <g transform="rotate(-30 150 104)">
+    <rect x="86" y="92" width="112" height="24" rx="3" fill="#ffcc00" stroke="#1c1e22" stroke-width="4"/>
+    <rect x="198" y="92" width="16" height="24" fill="#f4a3b0" stroke="#1c1e22" stroke-width="4"/>
+    <path d="M86 92 L58 104 L86 116 Z" fill="#f6dcb4" stroke="#1c1e22" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M66 100.5 L58 104 L66 107.5 Z" fill="#1c1e22"/>
+  </g>
+
+  <!-- wordmark -->
+  <text x="150" y="196" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="34" font-weight="800" letter-spacing="3" fill="#ffffff">NOTEBOOK</text>
+</svg>
