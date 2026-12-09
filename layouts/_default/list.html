@@ -4,9 +4,10 @@
   {{ with .Content }}<div class="ruled list-desc">{{ . }}</div>{{ end }}
 
   <div class="card-grid">
-    {{ range .Pages }}
+    {{ range .Paginator.Pages }}
       {{ partial "post-card.html" . }}
     {{ end }}
   </div>
+  {{ partial "pagination.html" .Paginator }}
 </section>
 {{ end }}

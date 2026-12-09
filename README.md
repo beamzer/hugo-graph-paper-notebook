@@ -20,6 +20,7 @@ and tags use a sweeping underline
 (no flash). Honors a configurable default theme.
 - **Post cards** with summaries, reading time, tags, and a turned-up page corner
 - **System font stack** (matches the OS UI) — no web fonts to download
+- **Pagination** on the home page and post/tag lists (Newer / Older)
 - Responsive; the spine nav collapses to a top bar on small screens
 
 ## Requirements
@@ -102,6 +103,10 @@ theme = "hugo-graph-paper-notebook"
 
 [markup.goldmark.renderer]
   unsafe = true   # allow inline SVG/HTML illustrations in posts
+
+# Posts per page on the home page and lists (Hugo's default is 10)
+[pagination]
+  pagerSize = 10
 ```
 
 ### Customizing colors

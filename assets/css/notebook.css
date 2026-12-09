@@ -329,6 +329,27 @@ a { color: var(--ink); text-decoration: none; }
 .entry-title:hover { background-size: 100% 100%; }
 .entry-date { color: var(--ink-soft); font-size: 0.9rem; white-space: nowrap; }
 
+/* ---------- pagination ---------- */
+.pagination {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-top: var(--rule);
+  font-size: 15px;
+  font-weight: 600;
+}
+.pagination__info { color: var(--ink-soft); font-weight: 400; }
+.pagination a {
+  color: var(--ink);
+  background-image: linear-gradient(var(--hl-strong), var(--hl-strong));
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 100% 0.16em;
+  transition: background-size 0.22s ease;
+}
+.pagination a:hover { background-size: 100% 100%; }
+
 .tag-cloud { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 14px; }
 .tag-cloud a { text-decoration: none; color: var(--ink); background-image: linear-gradient(var(--hl), var(--hl)); background-repeat: no-repeat; background-position: 0 0; background-size: 0% 100%; transition: background-size 0.22s ease; }
 .tag-cloud a:hover { background-size: 100% 100%; }
