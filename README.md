@@ -5,9 +5,11 @@ light-blue squares on white, plus a dark variant (dim blue grid on a navy sheet)
 No external font or JS dependencies — just one stylesheet and a tiny inline
 script for the dark-mode toggle.
 
-Based on [Notebook](https://github.com/beamzer/hugo-graph-paper-notebook) by Amuthavarsni Rajkumar.
+Based on [Notebook](https://github.com/its-ammu/hugo-notebook) by Amuthavarsni Rajkumar.
 
-![Graph Paper Notebook screenshot](images/screenshot.png)
+**Live demo:** <https://beamzer.github.io/hugo-graph-paper-notebook/>
+
+![Graph Paper Notebook screenshot](https://raw.githubusercontent.com/beamzer/hugo-graph-paper-notebook/main/images/screenshot.png)
 
 ## Features
 
@@ -23,10 +25,25 @@ and tags use a sweeping underline
 - **Pagination** on the home page and post/tag lists (Newer / Older)
 - Responsive; the spine nav collapses to a top bar on small screens
 
+## How this differs from Notebook
+
+Notebook puts the site on a dotted page with a yellow margin line. Graph Paper
+Notebook keeps Notebook's layout and markup but changes the look and adds features:
+
+- **A different page design.** The page is a separate white sheet lying on a desk
+  background, instead of a dot grid across the whole window. The sheet has
+  light-blue 5mm graph paper, punched holes and a drawn metal spiral binding.
+- **A matching dark variant.** A navy sheet with a dim blue grid on a near-black
+  desk, with the holes and coil adapted to it.
+- **Pagination.** The home page and all list pages are paginated (Notebook lists
+  every post on one page), configurable with `pagination.pagerSize`.
+- **A menu fix.** A menu entry for the home page is no longer marked active on
+  every page.
+
 ## Requirements
 
-Hugo **extended** `0.146.0` or newer (the stylesheet is processed with Hugo Pipes:
-`resources.Get | minify | fingerprint`).
+Hugo `0.146.0` or newer. The standard edition is enough; the extended edition is
+not needed (the stylesheet only goes through `resources.Get | minify | fingerprint`).
 
 ## Installation
 
