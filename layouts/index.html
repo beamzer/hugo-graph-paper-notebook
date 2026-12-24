@@ -1,6 +1,6 @@
 {{ define "main" }}
 {{ $pager := .Paginate (where .Site.RegularPages "Type" "posts") }}
-{{ $label := "Latest entries" }}
+{{ $label := "" }}
 {{ if eq $pager.PageNumber 1 }}
 <div class="home-top">
 <section class="intro-card">
@@ -14,10 +14,11 @@
     {{ end }}
   </div>
 </section>
-{{- /* the first label sits next to the note, so it needs no row of its own */}}
-{{ if $pager.Pages }}<h2 class="section-label">{{ partial "icon.html" "pencil" }}<span>{{ $label }}</span></h2>{{ end }}
+{{- /* the header sits next to the note, so it needs no row of its own */}}
+{{ if $pager.Pages }}{{ partial "section-banner.html" "Latest Entries" }}{{ end }}
 </div>
-{{ $label = "" }}
+{{ else }}
+{{ partial "section-banner.html" "Latest Entries" }}
 {{ end }}
 
 {{- /* params.homeLayout: "cards" (default) or "featured": the newest posts
