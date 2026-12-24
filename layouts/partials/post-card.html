@@ -1,16 +1,19 @@
-{{- /* A post card. Context: a Page. Used by home + list pages. */ -}}
+{{- /* A post card. Context: a Page. Used by home + list pages.
+       With params.cardImages, shows a thumbnail with a larger preview on hover. */ -}}
+{{- $img := false -}}
+{{- if site.Params.cardImages }}{{ $img = partialCached "post-image.html" . .RelPermalink }}{{ end -}}
 <article class="post-card">
+  {{- with $img }}
+  {{- /* same target as the title link, so hidden from keyboard and screen readers */}}
+  <a class="post-card__thumb" href="{{ $.RelPermalink }}" tabindex="-1" aria-hidden="true">
+    <img src="{{ .small }}" alt="" width="96" height="72" loading="lazy">
+  </a>
+  <span class="post-card__preview" aria-hidden="true"><img src="{{ .large }}" alt=""{{ if .width }} width="{{ .width }}" height="{{ .height }}"{{ end }} loading="lazy"></span>
+  {{- end }}
   <a class="post-card__link" href="{{ .RelPermalink }}">
     <h3 class="post-card__title">{{ .Title }}</h3>
   </a>
-  <div class="post-card__meta">
-    <span>{{ partial "icon.html" "calendar" }}{{ .Date.Format "Jan 2, 2006" }}</span>
-    <span>{{ partial "icon.html" "clock" }}{{ .ReadingTime }} min read</span>
-  </div>
+  {{ partial "post-card-meta.html" . }}
   {{ with .Summary }}<p class="post-card__summary">{{ . | plainify | truncate 150 }}</p>{{ end }}
-  {{ with .Params.tags }}
-  <div class="post-card__tags">
-    {{ range . }}{{ $t := site.GetPage (printf "/tags/%s" (. | urlize)) }}<a class="chip" href="{{ with $t }}{{ .RelPermalink }}{{ else }}{{ (printf "/tags/%s/" (. | urlize)) | absLangURL }}{{ end }}">#{{ . }}</a>{{ end }}
-  </div>
-  {{ end }}
+  {{ partial "post-card-tags.html" . }}
 </article>

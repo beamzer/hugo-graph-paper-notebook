@@ -14,13 +14,33 @@
 </section>
 {{ end }}
 
+{{- /* params.homeLayout: "cards" (default) or "featured": the newest posts
+       (params.featuredCount) as full-width cards, the rest as small cards */ -}}
+{{ $posts := $pager.Pages }}
+{{ $label := "Latest entries" }}
+{{ if and (eq (.Site.Params.homeLayout | default "cards") "featured") (eq $pager.PageNumber 1) }}
+{{ $count := .Site.Params.featuredCount | default 4 | int }}
+<section class="posts posts--featured">
+  <h2 class="section-label">{{ partial "icon.html" "pencil" }}<span>{{ $label }}</span></h2>
+  <div class="featured-list">
+    {{ range first $count $posts }}
+      {{ partial "post-card-featured.html" . }}
+    {{ end }}
+  </div>
+</section>
+{{ $posts = after $count $posts }}
+{{ $label = "Earlier entries" }}
+{{ end }}
+
 <section class="posts">
-  <h2 class="section-label">{{ partial "icon.html" "pencil" }}<span>Latest entries</span></h2>
+  {{ with $posts }}
+  <h2 class="section-label">{{ partial "icon.html" "pencil" }}<span>{{ $label }}</span></h2>
   <div class="card-grid">
-    {{ range $pager.Pages }}
+    {{ range . }}
       {{ partial "post-card.html" . }}
     {{ end }}
   </div>
+  {{ end }}
   {{ partial "pagination.html" $pager }}
 </section>
 {{ end }}

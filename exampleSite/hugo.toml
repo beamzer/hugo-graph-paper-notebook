@@ -13,6 +13,9 @@ theme = "hugo-graph-paper-notebook"
   ShowReadingTime = true
   DateFormat = "January 2, 2006"
   logo = "images/logo.svg"   # optional: shown instead of the site title
+  # homeLayout = "featured"  # newest posts as full-width cards with an image
+  # featuredCount = 4
+  # cardImages = true        # thumbnails on the small cards
 
   [params.profileMode]
     subtitle = "A Hugo theme that feels like a spiral notebook"

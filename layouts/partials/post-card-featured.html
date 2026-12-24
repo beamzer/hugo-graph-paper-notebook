@@ -1,0 +1,18 @@
+{{- /* A full-width card with a large image. Context: a Page.
+       Used on the home page with params.homeLayout = "featured". */ -}}
+{{- $img := partialCached "post-image.html" . .RelPermalink -}}
+<article class="post-card post-card--featured{{ if not $img }} post-card--no-image{{ end }}">
+  <div class="post-card__body">
+    <a class="post-card__link" href="{{ .RelPermalink }}">
+      <h3 class="post-card__title">{{ .Title }}</h3>
+    </a>
+    {{ partial "post-card-meta.html" . }}
+    {{ with .Summary }}<p class="post-card__summary">{{ . | plainify | truncate 320 }}</p>{{ end }}
+    {{ partial "post-card-tags.html" . }}
+  </div>
+  {{- with $img }}
+  <a class="post-card__image" href="{{ $.RelPermalink }}" tabindex="-1">
+    <img src="{{ .large }}" alt="{{ .alt }}"{{ if .width }} width="{{ .width }}" height="{{ .height }}"{{ end }}>
+  </a>
+  {{- end }}
+</article>

@@ -1,0 +1,81 @@
+{{- /*
+  Finds the image that represents a post. Context: a Page.
+  Usage: {{ with partialCached "post-image.html" . .RelPermalink }} ... {{ end }}
+
+  Returns false (no image), or a dict:
+    small  - URL for the thumbnail in a small card
+    large  - URL for featured cards and the hover preview
+    alt    - alt text
+    width, height - size of the large version (0 if unknown)
+
+  Order: 1. front matter `image` (`image: false` means: no image for this post)
+         2. the first <img> in the post, skipping icons (width attribute <= 120)
+
+  JPEG, PNG and WebP files are scaled down when Hugo can read them: page
+  resources, assets/ and static/. Anything else is used as it is.
+*/ -}}
+{{- $page := . -}}
+{{- $src := "" -}}
+{{- $alt := .Params.imageAlt | default "" -}}
+{{- $result := false -}}
+
+{{- if isset .Params "image" -}}
+  {{- with .Params.image }}{{ $src = . }}{{ end -}}
+{{- else -}}
+  {{- range findRE `<img\s(?:[^>"']|"[^"]*"|'[^']*')*>` .Content -}}
+    {{- if not $src -}}
+      {{- $attr := dict -}}
+      {{- range findRESubmatch `\s(src|alt|width)\s*=\s*(?:"([^"]*)"|'([^']*)')` . -}}
+        {{- $attr = merge $attr (dict (index . 1) (htmlUnescape (or (index . 2) (index . 3)))) -}}
+      {{- end -}}
+      {{- $icon := false -}}
+      {{- with findRE `^[0-9]+` ($attr.width | default "") -}}
+        {{- $icon = le (index . 0 | strings.TrimLeft "0" | default "0" | int) 120 -}}
+      {{- end -}}
+      {{- if and $attr.src (not $icon) (not (hasPrefix $attr.src "data:")) -}}
+        {{- $src = $attr.src -}}
+        {{- $alt = $alt | default $attr.alt | default "" -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+
+{{- if $src -}}
+  {{- $res := false -}}
+  {{- $url := $src -}}
+  {{- $u := urls.Parse $src -}}
+  {{- if not (or $u.IsAbs $u.Host) -}}
+    {{- /* path without query string and without the baseURL's subfolder */ -}}
+    {{- $base := (urls.Parse site.BaseURL).Path | strings.TrimSuffix "/" -}}
+    {{- $path := $u.Path | strings.TrimPrefix (printf "%s/" $base) | strings.TrimPrefix "/" -}}
+    {{- $static := printf "static/%s" $path -}}
+    {{- with or ($page.Resources.Get $u.Path) (resources.Get $path) -}}
+      {{- $res = . -}}
+      {{- $url = .RelPermalink -}}
+    {{- else -}}
+      {{- if os.FileExists $static -}}
+        {{- if in (slice ".jpg" ".jpeg" ".png" ".webp") (path.Ext $path | lower) -}}
+          {{- $res = resources.FromString (printf "thumbs/%s" $path) (os.ReadFile $static) -}}
+        {{- end -}}
+        {{- if not (hasPrefix $src "/") }}{{ $url = $src | relURL }}{{ end -}}
+      {{- else if not (hasPrefix $src "/") -}}
+        {{- $url = printf "%s%s" $page.RelPermalink $src -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+
+  {{- $result = dict "small" $url "large" $url "alt" $alt "width" 0 "height" 0 -}}
+  {{- with $res -}}
+    {{- if in (slice "jpeg" "png" "webp") .MediaType.SubType -}}
+      {{- /* an unreadable image must not break the build: keep the original */ -}}
+      {{- $small := try (images.Filter images.AutoOrient (images.Process "fill 240x180 top") .) -}}
+      {{- $large := try (images.Filter images.AutoOrient (images.Process "fit 1040x840") .) -}}
+      {{- if or $small.Err $large.Err -}}
+        {{- warnf "post-image: cannot resize %q (%s), using the original" $src $page.Path -}}
+      {{- else -}}
+        {{- $result = dict "small" $small.Value.RelPermalink "large" $large.Value.RelPermalink "alt" $alt "width" $large.Value.Width "height" $large.Value.Height -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- return $result -}}

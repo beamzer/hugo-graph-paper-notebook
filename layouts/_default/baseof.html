@@ -29,5 +29,16 @@
       });
     })();
   </script>
+  {{- if .Site.Params.cardImages }}
+  <script>
+    /* open the hover preview above the thumbnail when there is more room there */
+    document.querySelectorAll(".post-card__thumb").forEach(function (thumb) {
+      thumb.addEventListener("mouseenter", function () {
+        var r = thumb.getBoundingClientRect(), below = window.innerHeight - r.bottom;
+        thumb.nextElementSibling.classList.toggle("is-above", below < 460 && r.top > below);
+      });
+    });
+  </script>
+  {{- end }}
 </body>
 </html>

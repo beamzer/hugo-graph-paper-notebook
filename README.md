@@ -23,6 +23,9 @@ and tags use a sweeping underline
 - **Intro note** on the home page: a square yellow post-it with your name, bio and social links
 - **Post cards** with summaries, reading time, tags, and a turned-up page corner
 - **System font stack** (matches the OS UI) — no web fonts to download
+- **Two home page layouts**: a compact card grid, or your newest posts as full-width
+  cards with a large image and the rest as small cards
+- **Images on cards** (optional): a thumbnail on each small card, with a larger preview on hover
 - **Pagination** on the home page and post/tag lists (Newer / Older)
 - **Optional logo** in place of the text title, stuck on the page like a sticker
 - Responsive; the spine nav collapses to a top bar on small screens
@@ -102,6 +105,10 @@ theme = "hugo-graph-paper-notebook"
   favicon = "favicon.ico"
   logo = "images/logo.png"   # optional: shown instead of the site title in the nav
 
+  homeLayout = "featured"    # "cards" (default) or "featured", see "Home page layouts"
+  featuredCount = 4          # number of full-width cards in the "featured" layout
+  cardImages = true          # thumbnails on the small cards (default: false)
+
   # Shown on the home intro card
   [params.profileMode]
     subtitle = "Engineer & writer"
@@ -133,6 +140,36 @@ theme = "hugo-graph-paper-notebook"
 [pagination]
   pagerSize = 10
 ```
+
+### Home page layouts
+
+`params.homeLayout` selects the layout of the home page:
+
+- `"cards"` (default): all posts as small cards in two columns.
+- `"featured"`: the newest `params.featuredCount` posts (default 4) as full-width
+  cards with a large image, followed by the other posts as small cards. The
+  featured posts count towards `pagination.pagerSize`; page 2 and further only
+  have small cards.
+
+`params.cardImages = true` adds a thumbnail to the small cards, on the home page and
+on the list pages. Hovering a thumbnail shows a larger version.
+
+### Post images
+
+The image on a card is, in this order:
+
+1. `image` in the post's front matter. Use `image = false` for no image, and
+   `imageAlt` for the alt text.
+2. The first image in the post. Images with a `width` attribute of 120 or less are
+   taken for icons and skipped.
+
+```toml
+image = "images/my-screenshot.png"   # in static/, assets/ or the page bundle, or a full URL
+imageAlt = "The main window"
+```
+
+A post without an image gets a card without one. JPEG, PNG and WebP files are scaled
+down by Hugo; other formats and images on other sites are used as they are.
 
 ### Customizing colors
 
