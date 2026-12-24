@@ -1,6 +1,8 @@
 {{ define "main" }}
 {{ $pager := .Paginate (where .Site.RegularPages "Type" "posts") }}
+{{ $label := "Latest entries" }}
 {{ if eq $pager.PageNumber 1 }}
+<div class="home-top">
 <section class="intro-card">
   <span class="intro-card__tape" aria-hidden="true"></span>
   <h1 class="intro-card__name">Hi, I'm {{ .Site.Params.author | default "there" }} <span class="wave" aria-hidden="true">👋</span></h1>
@@ -12,16 +14,18 @@
     {{ end }}
   </div>
 </section>
+{{- /* the first label sits next to the note, so it needs no row of its own */}}
+{{ if $pager.Pages }}<h2 class="section-label">{{ partial "icon.html" "pencil" }}<span>{{ $label }}</span></h2>{{ end }}
+</div>
+{{ $label = "" }}
 {{ end }}
 
 {{- /* params.homeLayout: "cards" (default) or "featured": the newest posts
        (params.featuredCount) as full-width cards, the rest as small cards */ -}}
 {{ $posts := $pager.Pages }}
-{{ $label := "Latest entries" }}
 {{ if and (eq (.Site.Params.homeLayout | default "cards") "featured") (eq $pager.PageNumber 1) }}
 {{ $count := .Site.Params.featuredCount | default 4 | int }}
 <section class="posts posts--featured">
-  <h2 class="section-label">{{ partial "icon.html" "pencil" }}<span>{{ $label }}</span></h2>
   <div class="featured-list">
     {{ range first $count $posts }}
       {{ partial "post-card-featured.html" . }}
@@ -34,7 +38,7 @@
 
 <section class="posts">
   {{ with $posts }}
-  <h2 class="section-label">{{ partial "icon.html" "pencil" }}<span>{{ $label }}</span></h2>
+  {{ with $label }}<h2 class="section-label">{{ partial "icon.html" "pencil" }}<span>{{ . }}</span></h2>{{ end }}
   <div class="card-grid">
     {{ range . }}
       {{ partial "post-card.html" . }}

@@ -474,6 +474,18 @@ a { color: var(--ink); text-decoration: none; }
 }
 .section-label .icon { color: var(--ink-soft); width: 1.15em; height: 1.15em; }
 
+/* home page: the first label next to the intro note, level with its lower edge;
+   wraps below the note on small screens */
+.home-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  column-gap: 32px;
+  margin: calc(var(--rule) * 1.25) 0 24px;
+}
+.home-top .intro-card { margin: 0; }
+.home-top .section-label { margin: 24px 0 0; }
+
 /* ---------- post cards ---------- */
 .card-grid {
   display: grid;
